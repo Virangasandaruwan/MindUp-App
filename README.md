@@ -4,6 +4,14 @@ A cross-platform mobile brain-training, creativity, and mindfulness app built wi
 
 ---
 
+## Screenshots
+
+| Home | Games & Activities | Personal Growth | Progress |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/home.png" alt="Home Screen" width="200" /> | <img src="docs/screenshots/games.png" alt="Games & Activities Screen" width="200" /> | <img src="docs/screenshots/growth.png" alt="Personal Growth Screen" width="200" /> | <img src="docs/screenshots/progress.png" alt="Progress Screen" width="200" /> |
+
+---
+
 ## Features
 
 - **Home (`src/app/index.tsx`)** — Animated lavender dashboard showing daily goal progress, quick-launch activity areas (Memory, Logic, Creativity, Relaxation), and streaks.
