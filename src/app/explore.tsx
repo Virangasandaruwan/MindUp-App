@@ -1,7 +1,6 @@
 
 import { useState } from 'react';
 import {
-  Alert,
   Pressable,
   ScrollView,
   StatusBar,
@@ -11,7 +10,9 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import CreativeWorldGame from '@/components/creative-world-game';
 import MemoryMatchGame from '@/components/memory-match-game';
+import MindfulMomentsGame from '@/components/mindful-moments-game';
 import NumberPuzzleGame from '@/components/number-puzzle-game';
 import { COLORS } from '@/constants/palette';
 import { useAuth } from '@/context/auth-context';
@@ -74,6 +75,8 @@ export default function GamesScreen() {
   const [selectedCategory, setSelectedCategory] = useState<Category>('All');
   const [showMemoryGame, setShowMemoryGame] = useState(false);
   const [showNumberPuzzle, setShowNumberPuzzle] = useState(false);
+  const [showCreativeWorld, setShowCreativeWorld] = useState(false);
+  const [showMindfulMoments, setShowMindfulMoments] = useState(false);
 
   const filteredGames =
     selectedCategory === 'All'
@@ -103,11 +106,26 @@ export default function GamesScreen() {
       return;
     }
 
-    Alert.alert(
-      gameTitle,
-      'This activity is coming soon! We are preparing a fun experience for you. 💜',
-      [{ text: 'Got it', style: 'default' }],
-    );
+    if (gameTitle === 'Creative World') {
+      requireAuth(
+        () => setShowCreativeWorld(true),
+        {
+          subtitle:
+            'Sign in or create a free account to open Creative World and save your artwork.',
+        },
+      );
+      return;
+    }
+
+    if (gameTitle === 'Mindful Moments') {
+      requireAuth(
+        () => setShowMindfulMoments(true),
+        {
+          subtitle:
+            'Sign in or create a free account to practice Mindful Moments and save your progress.',
+        },
+      );
+    }
   };
 
   if (showMemoryGame) {
@@ -119,12 +137,28 @@ export default function GamesScreen() {
   }
 
   if (showNumberPuzzle) {
-  return (
-    <NumberPuzzleGame
-      onBack={() => setShowNumberPuzzle(false)}
-    />
-  );
-}
+    return (
+      <NumberPuzzleGame
+        onBack={() => setShowNumberPuzzle(false)}
+      />
+    );
+  }
+
+  if (showCreativeWorld) {
+    return (
+      <CreativeWorldGame
+        onBack={() => setShowCreativeWorld(false)}
+      />
+    );
+  }
+
+  if (showMindfulMoments) {
+    return (
+      <MindfulMomentsGame
+        onBack={() => setShowMindfulMoments(false)}
+      />
+    );
+  }
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
